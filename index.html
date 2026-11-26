@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VEXA — Brauzer Mini-O‘yinlar Arenasi</title>
+  <meta
+    name="description"
+    content="VEXA — zamonaviy brauzer mini-o‘yinlar platformasi: O‘rmon Iloni, Koinot To‘lqini, Xotira Matritsasi, 2048 Kristallari, Chaqmoq Refleks va Kanyon Parvozi."
+  />
+  <meta property="og:title" content="VEXA — Brauzer Mini-O‘yinlar Arenasi" />
+  <meta
+    property="og:description"
+    content="Oltita jonli brauzer mini-o‘yini, silliq scroll animatsiyalari, Web Audio tovush sintezi va jonli reyting jadvali."
+  />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-state="title">
+  <div id="scroll-rail" class="scroll-rail" aria-hidden="true"></div>
+  <div id="vexa-cursor" class="vexa-cursor" aria-hidden="true">
+    <span class="vc-ring"><span id="vc-label" class="vc-label"></span></span>
+    <span class="vc-dot"></span>
+  </div>
+
+  <div id="intro-curtain" class="intro-curtain" role="status" aria-label="VEXA arenasi yuklanmoqda">
+    <div class="intro-stage">
+      <div class="intro-crest" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="26" stroke="#E8DCC4" stroke-width="2" />
+          <path d="M17 42L27.5 22L34.5 34.5L40.5 25L47 42" stroke="#8B5CF6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="intro-title-wrap" aria-hidden="true">
+        <span class="intro-word-outline">VEXA</span>
+        <span id="intro-word-fill" class="intro-word-fill">VEXA</span>
+      </div>
+      <div class="intro-line">
+        <span id="intro-bar" class="intro-bar"></span>
+      </div>
+      <div class="intro-meta">
+        <span id="intro-pct" class="intro-pct">00%</span>
+        <button id="intro-skip" class="intro-skip" type="button">Kirish</button>
+      </div>
+    </div>
+  </div>
+
+  <header id="site-header" class="site-header">
+    <div class="wrap header-inner">
+      <a href="#hero" class="brand-link" aria-label="VEXA bosh sahifa">
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2" />
+            <path d="M10.5 26L17 14L21.5   21.5L25.5 16L29.5 26" stroke="#8B5CF6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand-name">VEXA</span>
+      </a>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Asosiy navigatsiya">
+        <a href="#games" class="nav-link">O‘yinlar</a>
+        <a href="#spotlight" class="nav-link">Tanlov</a>
+        <a href="#arena" class="nav-link">Arena</a>
+        <a href="#craft" class="nav-link">Tajriba</a>
+        <a href="#leaderboard" class="nav-link">Reyting</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#arena" class="btn-header-play" data-launch-game="serpent">O‘ynash</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Menyuni ochish" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero-runway" aria-label="VEXA bosh sahifa posteri">
+      <div class="hero-sticky">
+        <div class="hero-top-band" aria-hidden="true"></div>
+
+        <div class="hero-media-frame">
+          <div class="hero-bg-enter">
+            <img
+              id="hero-bg-img"
+              class="hero-bg-img"
+              src="hero.jpg"
+              alt="Tungi qarag‘ay o‘rmon yo‘lagida tezlik hissi beruvchi 4K fon manzarasi"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+          <div id="hero-depth-scrim" class="hero-depth-scrim" aria-hidden="true"></div>
+        </div>
+
+        <div id="hero-type-layer" class="hero-type-layer" aria-hidden="true">
+          <svg class="hero-word-svg" viewBox="0 0 1600 620" preserveAspectRatio="xMidYMid meet">
+            <g class="hero-letter" data-letter="0">
+              <g class="hero-letter-enter hl-0">
+                <path d="M35 126L158 92L252 384L332 82L446 112L292 536L164 562L35 126Z" fill="#8B5CF6" />
+              </g>
+            </g>
+            <g class="hero-letter" data-letter="1">
+              <g class="hero-letter-enter hl-1">
+                <path d="M474 148L742 96L758 198L584 232L596 296L740 268L756 362L612 390L628 468L808 432L826 534L542 586L474 148Z" fill="#8B5CF6" />
+              </g>
+            </g>
+            <g class="hero-letter" data-letter="2">
+              <g class="hero-letter-enter hl-2">
+                <path d="M846 118L972 86L1044 226L1122 72L1238 104L1116 320L1242 538L1112 568L1036 420L958 574L842 544L964 328L846 118Z" fill="#8B5CF6" />
+              </g>
+            </g>
+            <g class="hero-letter" data-letter="3">
+              <g class="hero-letter-enter hl-3">
+                <path d="M1262 518L1372 64L1498 84L1578 526L1462 552L1444 452L1354 470L1334 544L1262 518ZM1432 362L1410 218L1372 374L1432 362Z" fill="#8B5CF6" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <figure id="hero-player-wrap" class="hero-player-wrap">
+          <div class="hero-player-enter">
+            <img
+              id="hero-player-img"
+              class="hero-player-img"
+              src="jingalak.png"
+              alt="Qo‘lida zamonaviy geympad ushlab turgan quvnoq VEXA o‘yinchisi"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+        </figure>
+
+        <div class="wrap hero-overlay-ui">
+          <div id="hero-corner-left" class="hero-corner-left">
+            <div class="hero-ui-enter hu-left">
+              <h1 class="hero-kicker">
+                <span class="hk-accent">S26 VEXA</span> 
+                <span class="hk-sand">MINI-O‘YINLAR TO‘PLAMI</span>
+              </h1>
+              <p class="hero-sub">Oltita jonli brauzer o‘yini · Darhol ishga tushadi</p>
+            </div>
+          </div>
+
+          <div id="hero-corner-right" class="hero-corner-right">
+            <div class="hero-ui-enter hu-right">
+              <a href="#games" class="btn-hero-cta" data-magnetic data-cursor="KO‘RISH">O‘yinlarni ko‘rish</a>
+              <span class="hero-scroll-cue" aria-hidden="true">Pastga siljiting</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="kinetic-ribbon" aria-hidden="true">
+      <div class="ribbon-track">
+        <span>06 JONLI O‘YIN</span>
+        <span class="rb-sep">◆</span>
+        <span>60 FPS ARENA</span>
+        <span class="rb-sep">◆</span>
+        <span>WEB AUDIO SINTEZ</span>
+        <span class="rb-sep">◆</span>
+        <span>HAFTALIK KUBOK</span>
+        <span class="rb-sep">◆</span>
+        <span>VEXA S26 KOLLEKSIYA</span>
+        <span class="rb-sep">◆</span>
+        <span>06 JONLI O‘YIN</span>
+        <span class="rb-sep">◆</span>
+        <span>60 FPS ARENA</span>
+        <span class="rb-sep">◆</span>
+        <span>WEB AUDIO SINTEZ</span>
+        <span class="rb-sep">◆</span>
+        <span>HAFTALIK KUBOK</span>
+        <span class="rb-sep">◆</span>
+        <span>VEXA S26 KOLLEKSIYA</span>
+        <span class="rb-sep">◆</span>
+      </div>
+    </div>
+
+    <section id="games" class="section-sand games-section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="sh-left">
+            <span class="section-index">01 · Katalog</span>
+            <h2 class="section-title">Oltita jonli <em>brauzer o‘yini</em></h2>
+          </div>
+          <div class="sh-right">
+            <p class="section-lead">
+              Hech qanday yuklab olishsiz to‘g‘ridan-to‘g‘ri brauzerda ishlaydigan arkada, mantiq, tezkorlik va xotira sinovlari.
+            </p>
+            <div class="catalog-controls">
+              <label class="search-box" aria-label="O‘yin qidirish">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M20 20L16.65 16.65" stroke-linecap="round" />
+                </svg>
+                <input id="game-search" type="search" placeholder="O‘yin nomi bo‘yicha qidirish..." />
+              </label>
+              <select id="game-sort" aria-label="O‘yinlarni saralash">
+                <option value="featured">Saralash: Tavsiya etilgan</option>
+                <option value="difficulty">Saralash: Qiyinlik bo‘yicha</option>
+                <option value="best">Saralash: Eng yuqori rekord</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="O‘yin toifalari">
+          <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-filter="all">Barchasi (6)</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="arcade">Arkada</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="logic">Mantiq</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="reflex">Tezkorlik</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="memory">Xotira</button>
+        </div>
+
+        <div id="games-grid" class="games-grid">
+          <article class="game-card reveal" style="--delay: 0.04s" data-game="serpent" data-category="arcade" data-difficulty="2" data-title="O‘rmon Iloni" data-cursor="O‘YNASH">
+            <span class="gc-sheen" aria-hidden="true"></span>
+            <div class="gc-top-strip">
+              <span class="gc-num">01</span>
+              <div class="gc-meta">
+                <span>Arkada</span>
+                <span aria-hidden="true">·</span>
+                <span>O‘rtacha</span>
+              </div>
+              <div class="gc-best-wrap">Rekord: <strong data-best-card="serpent">0</strong></div>
+            </div>
+            <div class="gc-media">
+              <img src="1.jpg" alt="O‘rmon Iloni — binafsha energiya sharlari bilan tungi ilon o‘yini" referrerpolicy="no-referrer" />
+              <div class="gc-hover-veil">
+                <span>WASD / Strelkalar · 60 FPS</span>
+                <span>Darhol boshlash →</span>
+              </div>
+            </div>
+            <div class="gc-body">
+              <h3 class="gc-title">O‘rmon Iloni</h3>
+              <p class="gc-desc">Qadimiy tosh maydonda binafsha energiya sharlarini yig‘ib ilonni uzaytiring va devorlardan omon qoling.</p>
+            </div>
+            <div class="gc-actions">
+              <button class="btn-card-play" type="button" data-launch-game="serpent">Arenada o‘ynash</button>
+              <button class="btn-card-info" type="button" data-info-game="serpent">Qoidalar</button>
+            </div>
+          </article>
+
+          <article class="game-card reveal" style="--delay: 0.14s" data-game="breaker" data-category="arcade" data-difficulty="3" data-title="Koinot To‘lqini" data-cursor="O‘YNASH">
+            <span class="gc-sheen" aria-hidden="true"></span>
+            <div class="gc-top-strip">
+              <span class="gc-num">02</span>
+              <div class="gc-meta">
+                <span>Arkada</span>
+                <span aria-hidden="true">·</span>
+                <span>Dinamik</span>
+              </div>
+              <div class="gc-best-wrap">Rekord: <strong data-best-card="breaker">0</strong></div>
+            </div>
+            <div class="gc-media">
+              <img src="2.jpg" alt="Koinot To‘lqini — binafsha plazma shari bilan blok sindirish arkadasi" referrerpolicy="no-referrer" />
+              <div class="gc-hover-veil">
+                <span>Sichqoncha / Strelkalar · Ko‘p qavat</span>
+                <span>Darhol boshlash →</span>
+              </div>
+            </div>
+            <div class="gc-body">
+              <h3 class="gc-title">Koinot To‘lqini</h3>
+              <p class="gc-desc">Plazma sharini aniq burchak bilan yo‘naltirib, zirhlangan qumrang bloklarni parchalang va bonuslarni tuting.</p>
+            </div>
+            <div class="gc-actions">
+              <button class="btn-card-play" type="button" data-launch-game="breaker">Arenada o‘ynash</button>
+              <button class="btn-card-info" type="button" data-info-game="breaker">Qoidalar</button>
+            </div>
+          </article>
+
+          <article class="game-card reveal" style="--delay: 0.24s" data-game="memory" data-category="memory" data-difficulty="1" data-title="Xotira Matritsasi" data-cursor="O‘YNASH">
+            <span class="gc-sheen" aria-hidden="true"></span>
+            <div class="gc-top-strip">
+              <span class="gc-num">03</span>
+              <div class="gc-meta">
+                <span>Xotira</span>
+                <span aria-hidden="true">·</span>
+                <span>Yengil</span>
+              </div>
+              <div class="gc-best-wrap">Rekord: <strong data-best-card="memory">0</strong></div>
+            </div>
+            <div class="gc-media">
+              <img src="3.jpg" alt="Xotira Matritsasi — geometrik belgili tosh kartochkalar" referrerpolicy="no-referrer" />
+              <div class="gc-hover-veil">
+                <span>4×4 Juftliklar · Kombo ball</span>
+                <span>Darhol boshlash →</span>
+              </div>
+            </div>
+            <div class="gc-body">
+              <h3 class="gc-title">Xotira Matritsasi</h3>
+              <p class="gc-desc">Sakkiz juft maxsus geometrik belgilarni eng kam urinishda topib, uzluksiz kombo ko‘paytkichini oshiring.</p>
+            </div>
+            <div class="gc-actions">
+              <button class="btn-card-play" type="button" data-launch-game="memory">Arenada o‘ynash</button>
+              <button class="btn-card-info" type="button" data-info-game="memory">Qoidalar</button>
+            </div>
+          </article>
+
+          <article class="game-card reveal" style="--delay: 0.08s" data-game="vault2048" data-category="logic" data-difficulty="3" data-title="2048 Kristallari" data-cursor="O‘YNASH">
+            <span class="gc-sheen" aria-hidden="true"></span>
+            <div class="gc-top-strip">
+              <span class="gc-num">04</span>
+              <div class="gc-meta">
+                <span>Mantiq</span>
+                <span aria-hidden="true">·</span>
+                <span>Strategik</span>
+              </div>
+              <div class="gc-best-wrap">Rekord: <strong data-best-card="vault2048">0</strong></div>
+            </div>
+            <div class="gc-media">
+              <img src="4.jpg" alt="2048 Kristallari — qo‘shiluvchi tosh va nefrit kublar" referrerpolicy="no-referrer" />
+              <div class="gc-hover-veil">
+                <span>Strelkalar / WASD · Orqaga qaytish</span>
+                <span>Darhol boshlash →</span>
+              </div>
+            </div>
+            <div class="gc-body">
+              <h3 class="gc-title">2048 Kristallari</h3>
+              <p class="gc-desc">Bir xil raqamli tosh bloklarni siljitib birlashtiring, 2048 kristaliga yeting va bir qadam orqaga qaytishdan foydalaning.</p>
+            </div>
+            <div class="gc-actions">
+              <button class="btn-card-play" type="button" data-launch-game="vault2048">Arenada o‘ynash</button>
+              <button class="btn-card-info" type="button" data-info-game="vault2048">Qoidalar</button>
+            </div>
+          </article>
+
+          <article class="game-card reveal" style="--delay: 0.18s" data-game="reflex" data-category="reflex" data-difficulty="2" data-title="Chaqmoq Refleks" data-cursor="O‘YNASH">
+            <span class="gc-sheen" aria-hidden="true"></span>
+            <div class="gc-top-strip">
+              <span class="gc-num">05</span>
+              <div class="gc-meta">
+                <span>Tezkorlik</span>
+                <span aria-hidden="true">·</span>
+                <span>O‘rtacha</span>
+              </div>
+              <div class="gc-best-wrap">Rekord: <strong data-best-card="reflex">0</strong></div>
+            </div>
+            <div class="gc-media">
+              <img src="4.jpg" alt="Chaqmoq Refleks — binafsha optik halqali reaksiya konsoli" referrerpolicy="no-referrer" />
+              <div class="gc-hover-veil">
+                <span>30 soniya · Millisoniya aniqligi</span>
+                <span>Darhol boshlash →</span>
+              </div>
+            </div>
+            <div class="gc-body">
+              <h3 class="gc-title">Chaqmoq Refleks</h3>
+              <p class="gc-desc">30 soniya ichida faol binafsha nishonlarni chaqmoq tezligida bosing va soxta qopqon kataklardan qoching.</p>
+            </div>
+            <div class="gc-actions">
+              <button class="btn-card-play" type="button" data-launch-game="reflex">Arenada o‘ynash</button>
+              <button class="btn-card-info" type="button" data-info-game="reflex">Qoidalar</button>
+            </div>
+          </article>
+
+          <article class="game-card reveal" style="--delay: 0.28s" data-game="dodge" data-category="reflex" data-difficulty="4" data-title="Kanyon Parvozi" data-cursor="O‘YNASH">
+            <span class="gc-sheen" aria-hidden="true"></span>
+            <div class="gc-top-strip">
+              <span class="gc-num">06</span>
+              <div class="gc-meta">
+                <span>Tezkorlik</span>
+                <span aria-hidden="true">·</span>
+                <span>Yuqori</span>
+              </div>
+              <div class="gc-best-wrap">Rekord: <strong data-best-card="dodge">0</strong></div>
+            </div>
+            <div class="gc-media">
+              <img src="1.jpg" alt="Kanyon Parvozi — binafsha dronlardan qochuvchi planer" referrerpolicy="no-referrer" />
+              <div class="gc-hover-veil">
+                <span>WASD + Space Tezlanish · 3 turdagi dron</span>
+                <span>Darhol boshlash →</span>
+              </div>
+            </div>
+            <div class="gc-body">
+              <h3 class="gc-title">Kanyon Parvozi</h3>
+              <p class="gc-desc">Ta’qibchi, to‘g‘ri chiziqli hujumchi va aylanma dronlardan chap berib, kanyon kristallarini to‘plang.</p>
+            </div>
+            <div class="gc-actions">
+              <button class="btn-card-play" type="button" data-launch-game="dodge">Arenada o‘ynash</button>
+              <button class="btn-card-info" type="button" data-info-game="dodge">Qoidalar</button>
+            </div>
+          </article>
+        </div>
+
+        <p id="games-empty" class="games-empty" hidden>So‘rovingiz bo‘yicha o‘yin topilmadi. Qidiruv matnini tozalab ko‘ring.</p>
+      </div>
+    </section>
+
+    <section id="spotlight" class="spotlight-section" aria-label="Interaktiv o‘yin ruletkasi va poster tanlovi">
+      <div id="spotlight-bg-letters" class="spotlight-bg-letters" aria-hidden="true">
+        <svg viewBox="0 0 1600 440" preserveAspectRatio="xMidYMid slice">
+          <g class="sp-letter" data-sp-l="0">
+            <path d="M26 78L182 44L258 340L138 372L26 78ZM114 358L220 56L334 86L212 396L114 358Z" fill="#8B5CF6" />
+          </g>
+          <g class="sp-letter" data-sp-l="1">
+            <path d="M362 88L604 42L622 134L480 160L496 238L624 214L640 302L512 326L532 414L418 434L362 88Z" fill="#8B5CF6" />
+          </g>
+          <g class="sp-letter" data-sp-l="2">
+            <path d="M676 58L808 38L936 226L902 42L1016 24L1082 372L952 394L822 204L856 392L742 410L676 58Z" fill="#8B5CF6" />
+          </g>
+          <g class="sp-letter" data-sp-l="3">
+            <path d="M1126 392L1234 32L1364 52L1448 404L1330 426L1310 342L1220 356L1200 416L1126 392ZM1298 258L1276 138L1240 268L1298 258Z" fill="#8B5CF6" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="wrap spotlight-wrap">
+        <div class="sp-top-bar reveal">
+          <div class="sp-heading-group">
+            <span class="section-index section-index-purple">VEXA · KUN TANLOVI VA RULETKA</span>
+            <h2 class="section-title section-title-sand">Qaysi o‘yindan <em>boshlaysiz?</em></h2>
+          </div>
+          <div class="sp-top-actions">
+            <span id="sp-index-readout" class="sp-index-readout">06 / 06</span>
+            <button id="btn-spin-game" class="btn-spin-game" type="button" data-magnetic data-cursor="AYLANTIR">
+              <svg class="spin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M21 12A9 9 0 1 1 18.36 5.64" stroke-linecap="round" />
+                <path d="M21 3V9H15" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Tasodifiy tanlash</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="spotlight-stage" class="spotlight-stage reveal">
+          <div class="sp-poster-card" data-cursor="OCHISH">
+            <span id="sp-big-num" class="sp-big-num" aria-hidden="true">06</span>
+            <div class="sp-media-stack">
+              <img class="sp-img" data-sp-img="serpent" src="1.jpg" alt="O‘rmon Iloni posteri" referrerpolicy="no-referrer" />
+              <img class="sp-img" data-sp-img="breaker" src="2.jpg" alt="Koinot To‘lqini posteri" referrerpolicy="no-referrer" />
+              <img class="sp-img" data-sp-img="memory" src="3.jpg" alt="Xotira Matritsasi posteri" referrerpolicy="no-referrer" />
+              <img class="sp-img" data-sp-img="vault2048" src="4.jpg" alt="2048 Kristallari posteri" referrerpolicy="no-referrer" />
+              <img class="sp-img" data-sp-img="reflex" src="5.jpg" alt="Chaqmoq Refleks posteri" referrerpolicy="no-referrer" />
+              <img class="sp-img active" data-sp-img="dodge" src="6.jpg" alt="Kanyon Parvozi posteri" referrerpolicy="no-referrer" />
+            </div>
+            <div class="sp-poster-badge">
+              <span id="sp-cat-label">TEZKORLIK · S26</span>
+              <strong id="sp-mode-label">60 FPS CANVAS</strong>
+            </div>
+          </div>
+
+          <div class="sp-info-panel">
+            <span id="sp-tagline" class="sp-tagline">ENG KESKIN REAKSIYA SINOVI</span>
+            <h3 id="sp-title" class="sp-title">Kanyon Parvozi</h3>
+            <p id="sp-desc" class="sp-desc">
+              Ta’qibchi, to‘g‘ri chiziqli hujumchi va aylanma dronlardan chap berib, kanyon kristallarini to‘plang. Space tugmasi bilan himoyali tezlanish oling.
+            </p>
+
+            <div class="sp-meters">
+              <div class="sp-meter">
+                <div class="sp-meter-head">
+                  <span>Tezlik sur’ati</span>
+                  <strong id="sp-stat-speed-val">95%</strong>
+                </div>
+                <div class="sp-meter-track"><span id="sp-stat-speed" class="sp-meter-fill" style="transform: scaleX(0.95)"></span></div>
+              </div>
+              <div class="sp-meter">
+                <div class="sp-meter-head">
+                  <span>Qiyinlik darajasi</span>
+                  <strong id="sp-stat-diff-val">90%</strong>
+                </div>
+                <div class="sp-meter-track"><span id="sp-stat-diff" class="sp-meter-fill" style="transform: scaleX(0.9)"></span></div>
+              </div>
+              <div class="sp-meter">
+                <div class="sp-meter-head">
+                  <span>Kombo salohiyati</span>
+                  <strong id="sp-stat-combo-val">88%</strong>
+                </div>
+                <div class="sp-meter-track"><span id="sp-stat-combo" class="sp-meter-fill" style="transform: scaleX(0.88)"></span></div>
+              </div>
+            </div>
+
+            <div class="sp-cta-row">
+              <button id="sp-launch-btn" class="btn-purple-solid" type="button" data-launch-game="dodge" data-magnetic data-cursor="O‘YNASH">Arenada ochish →</button>
+              <button id="sp-rules-btn" class="btn-sand-ghost" type="button" data-info-game="dodge">Qoidalarni ko‘rish</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sp-reel reveal" role="tablist" aria-label="Poster tanlovi">
+          <button class="sp-reel-btn" type="button" role="tab" aria-selected="false" data-sp-select="serpent"><span>01</span><strong>O‘rmon Iloni</strong></button>
+          <button class="sp-reel-btn" type="button" role="tab" aria-selected="false" data-sp-select="breaker"><span>02</span><strong>Koinot To‘lqini</strong></button>
+          <button class="sp-reel-btn" type="button" role="tab" aria-selected="false" data-sp-select="memory"><span>03</span><strong>Xotira Matritsasi</strong></button>
+          <button class="sp-reel-btn" type="button" role="tab" aria-selected="false" data-sp-select="vault2048"><span>04</span><strong>2048 Kristallari</strong></button>
+          <button class="sp-reel-btn" type="button" role="tab" aria-selected="false" data-sp-select="reflex"><span>05</span><strong>Chaqmoq Refleks</strong></button>
+          <button class="sp-reel-btn active" type="button" role="tab" aria-selected="true" data-sp-select="dodge"><span>06</span><strong>Kanyon Parvozi</strong></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="arena" class="section-forest arena-section">
+      <div class="wrap">
+        <div class="section-head section-head-light reveal">
+          <div class="sh-left">
+            <span class="section-index section-index-purple">02 · Jonli Arena</span>
+            <h2 class="section-title section-title-sand">Shu yerning o‘zida <em>o‘ynang</em></h2>
+          </div>
+          <div class="sh-right">
+            <p class="section-lead section-lead-sand">
+              Istalgan mini-o‘yinni tanlang va darhol boshlang. Natijalaringiz avtomatik saqlanadi hamda haftalik kubok jadvalida aks etadi.
+            </p>
+          </div>
+        </div>
+
+        <div class="arena-dock reveal" role="tablist" aria-label="Mini-o‘yin tanlash paneli">
+          <button class="dock-btn active" type="button" role="tab" aria-selected="true" data-select-game="serpent"><span class="db-num">01</span> O‘rmon Iloni</button>
+          <button class="dock-btn" type="button" role="tab" aria-selected="false" data-select-game="breaker"><span class="db-num">02</span> Koinot To‘lqini</button>
+          <button class="dock-btn" type="button" role="tab" aria-selected="false" data-select-game="memory"><span class="db-num">03</span> Xotira Matritsasi</button>
+          <button class="dock-btn" type="button" role="tab" aria-selected="false" data-select-game="vault2048"><span class="db-num">04</span> 2048 Kristallari</button>
+          <button class="dock-btn" type="button" role="tab" aria-selected="false" data-select-game="reflex"><span class="db-num">05</span> Chaqmoq Refleks</button>
+          <button class="dock-btn" type="button" role="tab" aria-selected="false" data-select-game="dodge"><span class="db-num">06</span> Kanyon Parvozi</button>
+        </div>
+
+        <div class="arena-console-grid reveal">
+          <div id="arena-shell" class="arena-shell" data-testid="arena-stage">
+            <div class="arena-hud">
+              <div class="hud-identity">
+                <strong id="hud-game-name" class="hud-game-name">O‘rmon Iloni</strong>
+                <span id="hud-game-hint" class="hud-game-hint">WASD yoki Strelkalar bilan yo‘nalishni tanlang</span>
+              </div>
+
+              <div class="hud-metrics">
+                <div class="hud-metric">
+                  <span class="hm-label">Ball</span>
+                  <strong id="hud-score" class="hm-val">0</strong>
+                </div>
+                <div class="hud-metric">
+                  <span class="hm-label">Rekord</span>
+                  <strong id="hud-best" class="hm-val">0</strong>
+                </div>
+                <div class="hud-metric">
+                  <span id="hud-extra-label" class="hm-label">Uzunlik</span>
+                  <strong id="hud-extra-val" class="hm-val">3</strong>
+                </div>
+              </div>
+
+              <div class="hud-utils">
+                <button id="btn-sound" class="hud-icon-btn" type="button" tabindex="-1" aria-label="Tovushni yoqish yoki o‘chirish" title="Tovush (M)">
+                  <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M11 5L6 9H2V15H6L11 19V5Z" />
+                    <path d="M15.5 8.5C16.8 9.8 16.8 14.2 15.5 15.5" stroke-linecap="round" />
+                    <path d="M18.8 5.5C21.5 8.5 21.5 15.5 18.8 18.5" stroke-linecap="round" />
+                  </svg>
+                  <svg id="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" hidden>
+                    <path d="M11 5L6 9H2V15H6L11 19V5Z" />
+                    <path d="M22 9L16 15M16 9L22 15" stroke-linecap="round" />
+                  </svg>
+                </button>
+                <button id="btn-pause" class="hud-icon-btn" type="button" tabindex="-1" aria-label="Pauza" title="Pauza (P)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="6" y="5" width="4" height="14" rx="1" />
+                    <rect x="14" y="5" width="4" height="14" rx="1" />
+                  </svg>
+                </button>
+                <button id="btn-restart" class="hud-icon-btn" type="button" tabindex="-1" aria-label="Qayta boshlash" title="Qayta boshlash (R)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M3 12A9 9 0 1 0 6 5.3L3 8" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M3 3V8H8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <button id="btn-undo" class="hud-icon-btn" type="button" tabindex="-1" aria-label="Bir qadam orqaga" title="Orqaga qaytish (U)" hidden>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M9 14L4 9L9 4" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M20 20V13A4 4 0 0 0 16 9H4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div id="arena-viewport" class="arena-viewport">
+              <canvas id="game-canvas" class="game-canvas" width="960" height="540" data-testid="game-canvas"></canvas>
+              <div id="game-board" class="game-board" data-testid="game-board" hidden></div>
+
+              <div id="stage-overlay" class="stage-overlay">
+                <div class="overlay-card">
+                  <span id="overlay-kicker" class="overlay-kicker">TAYYOR · ARKADA</span>
+                  <h3 id="overlay-title" class="overlay-title">O‘rmon Iloni</h3>
+                  <p id="overlay-desc" class="overlay-desc">Binafsha energiya sharlarini yig‘ing, har bir shar ilonni uzaytiradi va tezlikni oshiradi.</p>
+
+                  <div id="overlay-stats" class="overlay-stats" hidden>
+                    <div class="os-tile">
+                      <span>Yakuniy ball</span>
+                      <strong id="os-score">0</strong>
+                    </div>
+                    <div class="os-tile">
+                      <span>Shaxsiy rekord</span>
+                      <strong id="os-best">0</strong>
+                    </div>
+                    <div class="os-tile">
+                      <span id="os-extra-lbl">Holat</span>
+                      <strong id="os-extra-val">—</strong>
+                    </div>
+                  </div>
+
+                  <div class="overlay-actions">
+                    <button id="btn-stage-primary" class="btn-purple-solid" type="button" data-start="true">O‘yinni boshlash</button>
+                    <button id="btn-stage-secondary" class="btn-sand-ghost" type="button" hidden>Qayta boshlash</button>
+                  </div>
+
+                  <p id="overlay-controls" class="overlay-controls">WASD / Strelkalar harakat · P Pauza · R Qayta · M Ovoz</p>
+                </div>
+              </div>
+            </div>
+
+            <div id="touch-deck" class="touch-deck" aria-label="Sensor va tezkor boshqaruv">
+              <div class="dpad-cluster">
+                <button class="pad-btn" type="button" data-dir="up" aria-label="Tepaga">▲</button>
+                <div class="dpad-mid">
+                  <button class="pad-btn" type="button" data-dir="left" aria-label="Chapga">◀</button>
+                  <button class="pad-btn" type="button" data-dir="down" aria-label="Pastga">▼</button>
+                  <button class="pad-btn" type="button" data-dir="right" aria-label="O‘ngga">▶</button>
+                </div>
+              </div>
+              <button id="btn-dash-touch" class="pad-action-btn" type="button" hidden>Tezlanish (Space)</button>
+            </div>
+          </div>
+
+          <aside class="arena-side-rail" aria-label="O‘yin ko‘rsatmalari va sessiya holati">
+            <div class="rail-block">
+              <span class="rail-kicker">FAOL O‘YIN MAQSADI</span>
+              <h3 id="rail-game-title" class="rail-title">O‘rmon Iloni</h3>
+              <p id="rail-game-tip" class="rail-tip">Har 5 ta shardan keyin paydo bo‘ladigan qumrang kristall qo‘shimcha 120 ball beradi.</p>
+            </div>
+
+            <div class="rail-block">
+              <span class="rail-kicker">KLAVIATURA TUGMALARI</span>
+              <div class="keycap-list">
+                <div class="kc-row"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Harakat</span></div>
+                <div class="kc-row"><kbd>Space</kbd><span>Tezlanish</span></div>
+                <div class="kc-row"><kbd>P</kbd><kbd>R</kbd><kbd>M</kbd><span>Pauza / Qayta / Ovoz</span></div>
+              </div>
+            </div>
+
+            <div class="rail-block rail-stats-block">
+              <span class="rail-kicker">SESSIYA NATIJALARI</span>
+              <div class="rail-stat-row">
+                <span>Sinab ko‘rilgan o‘yinlar</span>
+                <strong id="rail-played-count">0 / 6</strong>
+              </div>
+              <div class="rail-stat-row">
+                <span>Ochilgan yutuqlar</span>
+                <strong id="rail-ach-count">0 / 4</strong>
+              </div>
+              <div class="rail-stat-row">
+                <span>Umumiy ballingiz</span>
+                <strong id="rail-total-score">0</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="craft" class="section-sand craft-section">
+      <div class="wrap">
+        <div class="craft-grid">
+          <div class="craft-copy reveal">
+            <span class="section-index">03 · Muhandislik va Estetika</span>
+            <h2 class="section-title">Har bir kadrda <em>aniqlik va ritm</em></h2>
+            <p class="section-lead">
+              Har bir mini-o‘yin aniq kadr vaqti, sezgir zarba tebranishi hamda Web Audio tovush sintezi bilan yaxlit muhit sifatida yaratilgan.
+            </p>
+
+            <div class="craft-tabs" role="tablist" aria-label="Texnik ustunliklar">
+              <button class="craft-tab active" type="button" role="tab" aria-selected="true" data-craft="0">
+                <span class="ct-num">01</span>
+                <span class="ct-text">
+                  <strong>60 FPS fizika va zarba effekti</strong>
+                  <small>Har bir to‘qnashuvda nozik zarra tarqalishi, silliq kamera tebranishi va tezkor javob.</small>
+                </span>
+              </button>
+              <button class="craft-tab" type="button" role="tab" aria-selected="false" data-craft="1">
+                <span class="ct-num">02</span>
+                <span class="ct-text">
+                  <strong>Web Audio sintezator tovushlari</strong>
+                  <small>Tashqi audio faylsiz brauzerning o‘zida yaratiladigan yumshoq zarba, kombo va g‘alaba ohanglari.</small>
+                </span>
+              </button>
+              <button class="craft-tab" type="button" role="tab" aria-selected="false" data-craft="2">
+                <span class="ct-num">03</span>
+                <span class="ct-text">
+                  <strong>Klaviatura va telefon boshqaruvi</strong>
+                  <small>Strelkalar, WASD, sichqoncha va mobil ekran tugmalari barcha o‘yinlarda birdek qulay ishlaydi.</small>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="craft-visual reveal" style="--delay: 0.14s">
+            <div id="craft-frame" class="craft-frame">
+              <img class="craft-slide active" data-craft-slide="0" src="2.jpg" alt="VEXA zamonaviy o‘yin studiyasi zali — yashil yog‘och va binafsha yoritish" referrerpolicy="no-referrer" />
+              <img class="craft-slide" data-craft-slide="1" src="3.jpg" alt="Koinot To‘lqini dinamik energiya zarbalari va bloklar parvozda" referrerpolicy="no-referrer" />
+              <img class="craft-slide" data-craft-slide="2" src="4.jpg" alt="Chaqmoq Refleks taktil mexanik konsoli va optik nishon halqasi" referrerpolicy="no-referrer" />
+              <div class="craft-caption">
+                <span id="craft-cap-label">VEXA ARENA · 60 FPS</span>
+                <strong id="craft-cap-title">Aniq fizika va silliq kadrlar oqimi</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="craft-metrics-strip reveal">
+          <div class="cm-item">
+            <strong class="cm-num">06</strong>
+            <div class="cm-copy">
+              <span>Mustaqil o‘yin dvigateli</span>
+              <small>Arkada, mantiq, refleks va xotira janrlari</small>
+            </div>
+          </div>
+          <div class="cm-item">
+            <strong class="cm-num">60 FPS</strong>
+            <div class="cm-copy">
+              <span>Barqaror kadr oqimi</span>
+              <small>Silliq fizika va zero-lag zarralar tizimi</small>
+            </div>
+          </div>
+          <div class="cm-item">
+            <strong class="cm-num">0 MB</strong>
+            <div class="cm-copy">
+              <span>O‘rnatishsiz darhol ishga tushadi</span>
+              <small>Kompyuter va telefon brauzeriga to‘liq mos</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="leaderboard" class="section-forest board-section">
+      <div class="wrap">
+        <div class="section-head section-head-light reveal">
+          <div class="sh-left">
+            <span class="section-index section-index-purple">04 · Reyting va Yutuqlar</span>
+            <h2 class="section-title section-title-sand">Haftalik <em>kubok jadvali</em></h2>
+          </div>
+          <div class="sh-right">
+            <p class="section-lead section-lead-sand">
+              O‘yinlardagi shaxsiy rekordlaringiz shu yerda jamlanadi. Ismingizni kiritib haftalik turnir peshqadamlariga qo‘shiling.
+            </p>
+          </div>
+        </div>
+
+        <div id="podium-strip" class="podium-strip reveal"></div>
+
+        <div class="board-layout">
+          <div class="board-panel reveal">
+            <div class="bp-head">
+              <div class="bp-tabs" role="tablist" aria-label="Reyting bo‘limi">
+                <button class="bp-tab active" type="button" data-board-filter="all">Umumiy</button>
+                <button class="bp-tab" type="button" data-board-filter="serpent">Ilon</button>
+                <button class="bp-tab" type="button" data-board-filter="breaker">To‘lqin</button>
+                <button class="bp-tab" type="button" data-board-filter="vault2048">2048</button>
+                <button class="bp-tab" type="button" data-board-filter="dodge">Kanyon</button>
+              </div>
+              <span class="bp-total-label">Jami shaxsiy ball: <strong id="total-user-score">0</strong></span>
+            </div>
+
+            <div class="score-table-wrap">
+              <table class="score-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>O‘yinchi</th>
+                    <th>Asosiy o‘yin</th>
+                    <th class="num-col">Ball</th>
+                  </tr>
+                </thead>
+                <tbody id="leaderboard-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="board-side">
+            <div class="ach-panel reveal" style="--delay: 0.1s">
+              <div class="ach-head">
+                <h3 class="side-heading">Shaxsiy yutuqlar</h3>
+                <span id="ach-progress-text" class="ach-progress-text">0 / 4</span>
+              </div>
+              <div class="ach-bar-track" aria-hidden="true">
+                <span id="ach-bar-fill" class="ach-bar-fill"></span>
+              </div>
+              <ul id="achievements-list" class="ach-list">
+                <li class="ach-item" data-ach="first">
+                  <div class="ach-row">
+                    <span class="ach-mark" aria-hidden="true"></span>
+                    <strong>Birinchi qadam</strong>
+                    <span class="ach-state" data-ach-state="first">Yopiq</span>
+                  </div>
+                  <p>Istalgan bitta mini-o‘yinni yakunlang.</p>
+                </li>
+                <li class="ach-item" data-ach="score500">
+                  <div class="ach-row">
+                    <span class="ach-mark" aria-hidden="true"></span>
+                    <strong>Usta natija</strong>
+                    <span class="ach-state" data-ach-state="score500">Yopiq</span>
+                  </div>
+                  <p>Biror o‘yinda 400 yoki undan yuqori ball to‘plang.</p>
+                </li>
+                <li class="ach-item" data-ach="explorer">
+                  <div class="ach-row">
+                    <span class="ach-mark" aria-hidden="true"></span>
+                    <strong>Arena tadqiqotchisi</strong>
+                    <span class="ach-state" data-ach-state="explorer">Yopiq</span>
+                  </div>
+                  <p>Kamida 3 ta turli mini-o‘yinni ishga tushiring.</p>
+                </li>
+                <li class="ach-item" data-ach="registered">
+                  <div class="ach-row">
+                    <span class="ach-mark" aria-hidden="true"></span>
+                    <strong>Kubok ishtirokchisi</strong>
+                    <span class="ach-state" data-ach-state="registered">Yopiq</span>
+                  </div>
+                  <p>Natijangizni haftalik kubok jadvaliga kiriting.</p>
+                </li>
+              </ul>
+            </div>
+
+            <form id="cup-form" class="cup-form reveal" style="--delay: 0.18s" novalidate>
+              <span class="cup-kicker">HAFTALIK TURNIR</span>
+              <h3 class="side-heading side-heading-dark">Kubok jadvaliga qo‘shilish</h3>
+              <p class="cup-note">Ismingiz va sevimli o‘yiningizni tanlang — hozirgi jami ballingiz jonli jadvalga yoziladi.</p>
+
+              <label class="field-label" for="player-nick">O‘yinchi nomi</label>
+              <input id="player-nick" name="nick" type="text" maxlength="24" placeholder="Masalan: Jasur_UZ" required />
+
+              <label class="field-label" for="player-fav">Sevimli o‘yin</label>
+              <select id="player-fav" name="fav">
+                <option value="serpent">O‘rmon Iloni</option>
+                <option value="breaker">Koinot To‘lqini</option>
+                <option value="memory">Xotira Matritsasi</option>
+                <option value="vault2048">2048 Kristallari</option>
+                <option value="reflex">Chaqmoq Refleks</option>
+                <option value="dodge">Kanyon Parvozi</option>
+              </select>
+
+              <button class="btn-forest-block" type="submit">Natijani jadvalga yozish</button>
+              <p id="cup-feedback" class="cup-feedback" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-poster" aria-label="O‘yinni boshlash chaqirig‘i">
+      <div id="closing-drift-word" class="closing-drift-word" aria-hidden="true">VEXA · ARENA · S26 · VEXA</div>
+      <div class="wrap closing-inner reveal">
+        <div class="closing-copy">
+          <span class="closing-kicker">VEXA · S26 BRAUZER ARENASI</span>
+          <h2 class="closing-title">Yangi rekordni hoziroq o‘rnating</h2>
+        </div>
+        <a href="#arena" class="btn-closing-dark" data-launch-game="dodge" data-magnetic data-cursor="O‘YNASH">Arenaga qaytish →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="ft-brand">
+          <a href="#hero" class="brand-link">
+            <span class="brand-crest" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2" />
+                <path d="M10.5 26L17 14L21.5 21.5L25.5 16L29.5 26" stroke="#8B5CF6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="brand-name">VEXA</span>
+          </a>
+          <p class="ft-desc">
+            Zamonaviy brauzer mini-o‘yinlar arenasi. O‘rmon yashili, qumrang va elektr binafsha uyg‘unligida yaratilgan jonli o‘yin tajribasi.
+          </p>
+        </div>
+
+        <div class="ft-col">
+          <h4>Mini-o‘yinlar</h4>
+          <a href="#arena" data-launch-game="serpent">O‘rmon Iloni</a>
+          <a href="#arena" data-launch-game="breaker">Koinot To‘lqini</a>
+          <a href="#arena" data-launch-game="memory">Xotira Matritsasi</a>
+          <a href="#arena" data-launch-game="vault2048">2048 Kristallari</a>
+          <a href="#arena" data-launch-game="reflex">Chaqmoq Refleks</a>
+          <a href="#arena" data-launch-game="dodge">Kanyon Parvozi</a>
+        </div>
+
+        <div class="ft-col">
+          <h4>Bo‘limlar</h4>
+          <a href="#hero">Bosh sahifa</a>
+          <a href="#games">O‘yinlar katalogi</a>
+          <a href="#arena">Jonli arena</a>
+          <a href="#craft">Texnik tajriba</a>
+          <a href="#leaderboard">Reyting jadvali</a>
+        </div>
+
+        <div class="ft-col">
+          <h4>Tezkor tugmalar</h4>
+          <p class="ft-keys">WASD / Strelkalar — Harakat</p>
+          <p class="ft-keys">Space — Tezlanish / Boshlash</p>
+          <p class="ft-keys">P — Pauza · R — Qayta</p>
+          <p class="ft-keys">M — Tovushni yoqish/o‘chirish</p>
+        </div>
+      </div>
+
+      <div id="footer-monument" class="footer-monument" aria-hidden="true">
+        <span>VEXA</span>
+        <span class="fm-dot"></span>
+        <span>ARENA</span>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 VEXA Brauzer Mini-O‘yinlar Platformasi</span>
+        <a href="#hero" class="back-top-link">Yuqoriga qaytish ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="rules-dialog" class="rules-dialog" aria-labelledby="rd-title">
+    <div class="rd-head">
+      <div>
+        <span id="rd-cat" class="rd-cat">ARKADA</span>
+        <h3 id="rd-title" class="rd-title">O‘rmon Iloni</h3>
+      </div>
+      <button id="rd-close" class="rd-close" type="button" aria-label="Yopish">✕</button>
+    </div>
+    <p id="rd-body" class="rd-body"></p>
+    <div class="rd-controls-box">
+      <span>Boshqaruv:</span>
+      <strong id="rd-controls"></strong>
+    </div>
+    <div class="rd-actions">
+      <button id="rd-play" class="btn-purple-solid" type="button">Arenada ishga tushirish</button>
+      <button id="rd-cancel" class="btn-sand-ghost-dark" type="button">Yopish</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
